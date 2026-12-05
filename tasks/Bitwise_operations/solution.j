@@ -10,7 +10,7 @@ func shiftRightLogical(a as int, n as int) {
         return $a;
     }
     # Clear the n sign-filled top bits.
-    return ($a >> $n) & ~ (MIN >> ($n - 1));
+    return ($a >> $n) & ~(MIN >> ($n - 1));
 }
 
 func rotateLeft(a as int, n as int) {
@@ -30,7 +30,7 @@ func bitwise(a as int, b as int) {
     io.printf("a and b: %d\n", $a & $b);
     io.printf("a or b: %d\n", $a | $b);
     io.printf("a xor b: %d\n", $a ^ $b);
-    io.printf("not a: %d\n", ~ $a);
+    io.printf("not a: %d\n", ~$a);
     io.printf("a << b: %d\n", $a << $b);
     io.printf("a >> b (arithmetic): %d\n", $a >> $b);
     io.printf("a >> b (logical): %d\n", shiftRightLogical($a, $b));

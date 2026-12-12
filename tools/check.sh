@@ -47,7 +47,8 @@ unformatted="$("$jennifer" fmt -l "${files[@]}")"
 "$jennifer" lint "${files[@]}" || note "lint failed"
 
 out="$(mktemp)"
-trap 'rm -f "$out"' EXIT
+work="$(mktemp -d)"
+trap 'rm -rf "$out" "$work"' EXIT
 passed=0
 skipped=0
 for f in "${files[@]}"; do
@@ -62,12 +63,16 @@ for f in "${files[@]}"; do
     if [ -f "$d/args" ]; then
         mapfile -t args <"$d/args"
     fi
-    # Run from the task directory, as a reader would.
+    # Run from a copy of the task directory as committed, as a reader would:
+    # without the generated wiki.txt (Execute a system command lists it).
     input=/dev/null
     if [ -f "$d/stdin" ]; then
         input="$d/stdin"
     fi
-    if ! (cd "$d" && timeout 120 "$jennifer" run solution.j "${args[@]}") <"$input" >"$out" 2>&1; then
+    rm -rf "${work:?}/task"
+    cp -a "$d" "$work/task"
+    rm -f "$work/task/wiki.txt"
+    if ! (cd "$work/task" && timeout 120 "$jennifer" run solution.j "${args[@]}") <"$input" >"$out" 2>&1; then
         note "FAIL $t: exit status $?"
         sed 's/^/    /' "$out" | tail -20 >&2
         continue

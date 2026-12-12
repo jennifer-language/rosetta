@@ -21,6 +21,7 @@ tasks/<Page_name>/      one directory per task page; spaces as "_", "/" as "__"
 pending/<Page_name>/    solutions blocked by a missing feature (see its README)
 tools/check.sh          check every solution (or the tasks named)
 tools/wiki.sh <task>    print the task's wiki section, ready to paste
+                        (long output shortened; --full keeps it whole)
 tools/install-jennifer.sh  install a release or a commit (CI)
 ```
 

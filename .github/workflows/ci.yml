@@ -7,8 +7,8 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
-  # Weekly against main as well: a language change shows which posted
-  # solutions need an update before the next release.
+  # Weekly as well: the image follows each new release, so a release that
+  # breaks a posted solution shows within the week.
   schedule:
     - cron: "17 5 * * 1"
   workflow_dispatch:
@@ -22,25 +22,18 @@ concurrency:
 
 jobs:
   check:
-    name: Solutions on ${{ matrix.jennifer }}
+    name: Solutions on the latest release
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        # The release the solutions say they work with (JENNIFER_VERSION),
-        # and the head of the interpreter's main branch.
-        jennifer: ["0.29.0", "main"]
+    # The newest Jennifer release (the Debian-slim image, which has bash and
+    # coreutils for tools/check.sh). The solutions are checked against a
+    # stable release, never an unreleased interpreter. The image runs as its
+    # `jennifer` user; the job runs as root so checkout can write the
+    # workspace the runner mounts.
+    container:
+      image: ghcr.io/jennifer-language/jennifer:latest
+      options: --user root
     steps:
       - uses: actions/checkout@v4
-
-      # Only a branch or commit needs a toolchain; a release installs its .deb.
-      - if: ${{ !contains(matrix.jennifer, '.') }}
-        uses: actions/setup-go@v5
-        with:
-          go-version: "1.26"
-
-      - name: Install Jennifer ${{ matrix.jennifer }}
-        run: ./tools/install-jennifer.sh "${{ matrix.jennifer }}"
 
       - name: Format, lint, run and compare
         run: ./tools/check.sh

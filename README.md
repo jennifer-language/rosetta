@@ -6,7 +6,7 @@ Solutions to [Rosetta Code](https://rosettacode.org/) tasks in
 is the master copy: every solution is formatted, linted, run and compared with
 its posted output before it goes on the wiki, and again on each release.
 
-Last checked on Jennifer **0.29.0** (`JENNIFER_VERSION`).
+Last checked on Jennifer **0.30.0** (`JENNIFER_VERSION`).
 
 ## Layout
 
@@ -22,7 +22,7 @@ pending/<Page_name>/    solutions blocked by a missing feature (see its README)
 tools/check.sh          check every solution (or the tasks named)
 tools/wiki.sh <task>    print the task's wiki section, ready to paste
                         (long output shortened; --full keeps it whole)
-tools/install-jennifer.sh  install a release or a commit (CI)
+tools/install-jennifer.sh  install a release or a commit (not used by CI)
 ```
 
 ## Checking
@@ -33,9 +33,9 @@ ROSETTA_NETWORK=1 tools/check.sh    # all of them
 JENNIFER=/path/to/jennifer tools/check.sh FizzBuzz
 ```
 
-CI runs the check on the release in `JENNIFER_VERSION` and on the
-interpreter's `main` branch, also weekly, so a language change shows which
-posted solutions to update.
+CI runs the check in the `ghcr.io/jennifer-language/jennifer:latest` image,
+the newest release, never an unreleased interpreter; also weekly, so a new
+release that breaks a posted solution shows which ones to update.
 
 ## Adding a task
 

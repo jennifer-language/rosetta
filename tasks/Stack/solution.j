@@ -13,20 +13,23 @@ def struct Popped {
     rest as Stack
 };
 
-func push(s as Stack, v as int) { # lint-disable: L205
-    $s.items[] = $v;
-    return $s;
+func push(sArg as Stack, v as int) { # lint-disable: L205
+    $sArg.items[] = $v;
+    return $sArg;
 }
 
-func pop(s as Stack) {
-    if (empty($s)) {
+func pop(sArg as Stack) {
+    if (empty($sArg)) {
         throw Error{kind: "value", message: "pop from an empty stack"};
     }
-    return Popped{value: lists.last($s.items), rest: Stack{items: $s.items[..len($s.items) - 1]}};
+    return Popped{
+        value: lists.last($sArg.items),
+        rest: Stack{items: $sArg.items[..len($sArg.items) - 1]}
+    };
 }
 
-func empty(s as Stack) {
-    return len($s.items) == 0;
+func empty(sArg as Stack) {
+    return len($sArg.items) == 0;
 }
 
 def s as Stack;

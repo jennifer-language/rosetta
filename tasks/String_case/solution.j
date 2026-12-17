@@ -6,16 +6,16 @@ io.printf("%s\n", strings.upper($s));
 io.printf("%s\n", strings.lower($s));
 
 # Not in the core on purpose: the @skiffyard/texttransform deck has case=title and case=swap.
-func capitalize(s as string) {
-    if ($s == "") {
-        return $s;
+func capitalize(sArg as string) {
+    if ($sArg == "") {
+        return $sArg;
     }
-    return strings.upper($s[0..1]) + strings.lower($s[1..]);
+    return strings.upper($sArg[0..1]) + strings.lower($sArg[1..]);
 }
 
-func swapCase(s as string) {
+func swapCase(sArg as string) {
     def out as string;
-    for (def c in strings.chars($s)) {
+    for (def c in strings.chars($sArg)) {
         if (strings.upper($c) == $c) {
             $out = $out + strings.lower($c);
         } else {

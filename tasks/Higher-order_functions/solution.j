@@ -1,8 +1,8 @@
 use io;
 use lists;
 
-func twice(f as func, x as int) {
-    return $f($f($x));
+func twice(fArg as func, x as int) {
+    return $fArg($fArg($x));
 }
 
 func square(n as int) {

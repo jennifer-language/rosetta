@@ -16,8 +16,8 @@ def struct IntPair {
     second as int
 };
 
-func swapped(p as IntPair) {
-    return IntPair{first: $p.second, second: $p.first};
+func swapped(pArg as IntPair) {
+    return IntPair{first: $pArg.second, second: $pArg.first};
 }
 
 def p as IntPair init swapped(IntPair{first: 1, second: 2});

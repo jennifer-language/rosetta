@@ -3,18 +3,18 @@ use io;
 def const LIMIT as int init 100000;
 
 # The hailstone sequence from n down to 1, both ends included.
-func hailstone(n as int) {
-    if ($n < 1) {
-        throw Error{kind: "value", message: "not a positive integer: {$n}"};
+func hailstone(nArg as int) {
+    if ($nArg < 1) {
+        throw Error{kind: "value", message: "not a positive integer: {$nArg}"};
     }
-    def seq as list of int init [$n];
-    while ($n != 1) {
-        if ($n % 2 == 0) {
-            $n = $n // 2;
+    def seq as list of int init [$nArg];
+    while ($nArg != 1) {
+        if ($nArg % 2 == 0) {
+            $nArg = $nArg // 2;
         } else {
-            $n = 3 * $n + 1;
+            $nArg = 3 * $nArg + 1;
         }
-        $seq[] = $n;
+        $seq[] = $nArg;
     }
     return $seq;
 }

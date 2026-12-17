@@ -45,8 +45,8 @@ if ($ok) {
     io.printf("%d\n", $inner);
 }
 
-func double(n as int) {
-    return $n * 2;
+func double(nArg as int) {
+    return $nArg * 2;
 }
 
 io.printf("%d\n", double($count));

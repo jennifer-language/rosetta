@@ -4,9 +4,9 @@ use strings;
 
 # next says a term aloud: each run of one digit becomes its length, then
 # the digit (1211 is "one 1, one 2, two 1s": 111221).
-func next(term as string) {
+func next(termArg as string) {
     def parts as list of string;
-    def ds as list of string init strings.chars($term);
+    def ds as list of string init strings.chars($termArg);
     def i as int init 0;
     while ($i < len($ds)) {
         def j as int init $i;

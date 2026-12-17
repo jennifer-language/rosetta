@@ -2,15 +2,15 @@ use io;
 use lists;
 
 # Allocates new lists: values are copied anyway (assignment and arguments copy).
-func quicksort(xs as list of int) {
-    if (len($xs) <= 1) {
-        return $xs;
+func quicksort(xsArg as list of int) {
+    if (len($xsArg) <= 1) {
+        return $xsArg;
     }
-    def pivot as int init $xs[len($xs) // 2];
+    def pivot as int init $xsArg[len($xsArg) // 2];
     def less as list of int;
     def same as list of int;
     def more as list of int;
-    for (def x in $xs) {
+    for (def x in $xsArg) {
         if ($x < $pivot) {
             $less[] = $x;
         } elseif ($x > $pivot) {

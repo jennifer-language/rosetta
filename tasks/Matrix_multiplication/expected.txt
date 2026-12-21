@@ -1,0 +1,5 @@
+[9, 12, 15]
+[19, 26, 33]
+[29, 40, 51]
+[39, 54, 69]
+linalg.matmul: inner dimensions must match (left is 2x3, right is 2x3)

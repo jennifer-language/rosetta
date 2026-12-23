@@ -1,4 +1,5 @@
 use io;
+use lists;
 
 func permutations(xs as list of int) {
     def out as list of list of int;
@@ -7,16 +8,9 @@ func permutations(xs as list of int) {
         return $out;
     }
     for (def i in 0..len($xs)) {
-        def rest as list of int init $xs[..$i];
-        for (def x in $xs[$i + 1..]) {
-            $rest[] = $x;
-        }
+        def rest as list of int init lists.concat($xs[..$i], $xs[$i + 1..]);
         for (def p in permutations($rest)) {
-            def perm as list of int init [$xs[$i]];
-            for (def x in $p) {
-                $perm[] = $x;
-            }
-            $out[] = $perm;
+            $out[] = lists.concat([$xs[$i]], $p);
         }
     }
     return $out;

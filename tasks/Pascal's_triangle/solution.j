@@ -1,4 +1,6 @@
+use convert;
 use io;
+use lists;
 use strings;
 
 # Each row starts and ends with 1; every other entry is the sum of the two
@@ -19,9 +21,5 @@ func pascal(n as int) as list of list of int {
 }
 
 for (def row in pascal(10)) {
-    def cells as list of string init [];
-    for (def v in $row) {
-        $cells[] = io.sprintf("%d", $v);
-    }
-    io.printf("%s\n", strings.join($cells, " "));
+    io.printf("%s\n", strings.join(lists.map($row, convert.toString), " "));
 }

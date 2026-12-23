@@ -1,14 +1,12 @@
 use io;
-use math;
+use lists;
+use stats;
 use strings;
 
 func levenshtein(a as string, b as string) {
     def s as list of string init strings.chars($a);
     def t as list of string init strings.chars($b);
-    def prev as list of int;
-    for (def j in 0..len($t) + 1) {
-        $prev[] = $j;
-    }
+    def prev as list of int init lists.range(0, len($t) + 1, 1);
     for (def i in 1..len($s) + 1) {
         def cur as list of int init [$i];
         for (def j in 1..len($t) + 1) {
@@ -16,7 +14,7 @@ func levenshtein(a as string, b as string) {
             if ($s[$i - 1] == $t[$j - 1]) {
                 $cost = 0;
             }
-            $cur[] = math.min(math.min($prev[$j] + 1, $cur[$j - 1] + 1), $prev[$j - 1] + $cost);
+            $cur[] = stats.min([$prev[$j] + 1, $cur[$j - 1] + 1, $prev[$j - 1] + $cost]);
         }
         $prev = $cur;
     }

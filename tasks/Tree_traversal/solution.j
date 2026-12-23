@@ -15,7 +15,7 @@ func leaf(v as int) {
 }
 
 # $out = walk(..., $out) inside a function updates the list in place.
-func walk(t as Tree, order as string, out as list of string) { # lint-disable: L205
+func walk(t as Tree, order as string, out as list of string) {
     match ($t) {
         when Leaf {
         }
@@ -41,9 +41,7 @@ func levelOrder(t as Tree) {
     def queue as list of Tree init [$t];
     def head as int init 0;
     while ($head < len($queue)) {
-        # match destructures a variable whose type is known, not an index.
-        def t2 as Tree init $queue[$head];
-        match ($t2) {
+        match ($queue[$head]) {
             when Leaf {
             }
             when Node(nd) {

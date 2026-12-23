@@ -9,7 +9,7 @@ def enum Item {
 
 # The recursive calls thread the list through as $out = flatten(..., $out),
 # which updates it in place inside a function.
-func flatten(item as Item, out as list of int) { # lint-disable: L205
+func flatten(item as Item, out as list of int) {
     match ($item) {
         when Num(num) { $out[] = $num.v; }
         when Nest(nest) {

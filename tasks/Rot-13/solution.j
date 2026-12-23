@@ -1,19 +1,19 @@
-use io;
 use convert;
+use io;
+use strings;
 
 # Rotate each ASCII letter 13 places within its case; anything else passes
 # through unchanged.
 func rot13(s as string) as string {
     def out as string init "";
-    for (def i in 0..len($s)) {
-        def ch as string init $s[$i..$i + 1];
+    for (def ch in strings.chars($s)) {
         def c as int init convert.toCodepoint($ch);
         if ($c >= 65 and $c <= 90) {
-            $ch = convert.fromCodepoint(65 + ($c - 65 + 13) % 26);
+            $c = 65 + ($c - 65 + 13) % 26;
         } elseif ($c >= 97 and $c <= 122) {
-            $ch = convert.fromCodepoint(97 + ($c - 97 + 13) % 26);
+            $c = 97 + ($c - 97 + 13) % 26;
         }
-        $out = $out + $ch;
+        $out = $out + convert.fromCodepoint($c);
     }
     return $out;
 }

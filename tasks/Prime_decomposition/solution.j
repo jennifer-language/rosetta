@@ -1,4 +1,6 @@
+use convert;
 use io;
+use lists;
 use strings;
 
 # Trial division: take out 2, then every odd divisor up to the square root
@@ -25,9 +27,5 @@ func factors(n as int) as list of int {
 }
 
 for (def n in [12, 360, 1001, 2147483647, 600851475143, 9007199254740993]) {
-    def parts as list of string init [];
-    for (def f in factors($n)) {
-        $parts[] = io.sprintf("%d", $f);
-    }
-    io.printf("%d = %s\n", $n, strings.join($parts, " x "));
+    io.printf("%d = %s\n", $n, strings.join(lists.map(factors($n), convert.toString), " x "));
 }

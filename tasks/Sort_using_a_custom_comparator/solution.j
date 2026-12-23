@@ -2,14 +2,22 @@ use io;
 use lists;
 use strings;
 
-# lists.sortBy takes a key function, not a comparator, and a key is one
-# string or number. Descending length, then case-insensitive ascending, as
-# one string key: the length, complemented and zero-padded, then the folded
-# word.
-func key(s as string) {
-    def n as string init io.sprintf("%d|pad=6|fill=0", 999999 - len($s));
-    return $n + strings.lower($s);
+# Descending length, then case-insensitive ascending; lists.sortWith puts a
+# first where the comparator returns a negative number.
+func compare(a as string, b as string) {
+    if (len($a) != len($b)) {
+        return len($b) - len($a);
+    }
+    def la as string init strings.lower($a);
+    def lb as string init strings.lower($b);
+    if ($la < $lb) {
+        return -1;
+    }
+    if ($la > $lb) {
+        return 1;
+    }
+    return 0;
 }
 
 def words as list of string init strings.split("here are Some sample strings to be sorted", " ");
-io.printf("%a\n", lists.sortBy($words, key));
+io.printf("%a\n", lists.sortWith($words, compare));

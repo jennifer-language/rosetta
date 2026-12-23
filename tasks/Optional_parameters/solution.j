@@ -4,8 +4,8 @@ use strings;
 
 # No optional or named parameters. A struct of options does the job: a
 # function returns the defaults, and the caller changes only what it needs.
-# The ordering is a key function (string -> string); lists.sortBy takes a
-# key, not a comparator.
+# The ordering is a key function (string -> string) for lists.sortBy, applied
+# to the chosen column.
 def struct SortOptions {
     ordering as func,
     column as int,

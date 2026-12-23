@@ -1,5 +1,6 @@
 use io;
 use lists;
+use math;
 
 def struct Item {
     name as string,
@@ -36,15 +37,13 @@ def const ITEMS as list of Item init [
 
 # best[i][w]: the highest value from the first i items within weight w.
 func table(items as list of Item, limit as int) {
-    def zero as list of int init [];
-    for (def w in 0..$limit + 1) {
-        $zero[] = 0;
-    }
-    def best as list of list of int init [$zero];
+    def best as list of list of int init [lists.replicate([0], $limit + 1)];
     for (def it in $items) {
         def prev as list of int init $best[len($best) - 1];
         def row as list of int init $prev;
-        for (def w in $it.weight..$limit + 1) {
+        # An item heavier than the limit fits nowhere: its range is empty
+        # (a range whose start is past its end throws).
+        for (def w in math.min($it.weight, $limit + 1)..$limit + 1) {
             def with as int init $prev[$w - $it.weight] + $it.value;
             if ($with > $row[$w]) {
                 $row[$w] = $with;

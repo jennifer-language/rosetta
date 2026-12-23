@@ -4,26 +4,26 @@ use maps;
 use regex;
 use strings;
 
-def const LIBRARIES as string init
-    "des_system_lib   std synopsys std_cell_lib des_system_lib dw02 dw01 ramlib ieee\n" +
-    "dw01             ieee dw01 dware gtech\n" +
-    "dw02             ieee dw02 dware\n" +
-    "dw03             std synopsys dware dw03 dw02 dw01 ieee gtech\n" +
-    "dw04             dw04 ieee dw01 dware gtech\n" +
-    "dw05             dw05 ieee dware\n" +
-    "dw06             dw06 ieee dware\n" +
-    "dw07             ieee dware\n" +
-    "dware            ieee dware\n" +
-    "gtech            ieee gtech\n" +
-    "ramlib           std ieee\n" +
-    "std_cell_lib     ieee std_cell_lib\n" +
-    "synopsys";
+def const LIBRARIES as string init '
+des_system_lib   std synopsys std_cell_lib des_system_lib dw02 dw01 ramlib ieee
+dw01             ieee dw01 dware gtech
+dw02             ieee dw02 dware
+dw03             std synopsys dware dw03 dw02 dw01 ieee gtech
+dw04             dw04 ieee dw01 dware gtech
+dw05             dw05 ieee dware
+dw06             dw06 ieee dware
+dw07             ieee dware
+dware            ieee dware
+gtech            ieee gtech
+ramlib           std ieee
+std_cell_lib     ieee std_cell_lib
+synopsys';
 
 # library -> the libraries it needs; a self-dependency is ignored, and a
 # library only named as a dependency is added with none of its own.
 func parse(text as string) as map of string to list of string {
     def deps as map of string to list of string;
-    for (def line in strings.split($text, "\n")) {
+    for (def line in strings.split(strings.trim($text), "\n")) {
         def names as list of string init regex.split('\s+', strings.trim($line));
         def lib as string init $names[0];
         if (not maps.has($deps, $lib)) {

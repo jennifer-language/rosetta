@@ -2,6 +2,7 @@ use decimal;
 use io;
 use lists;
 use math;
+use stats;
 
 # Dijkstra's merge of the three multiples; exact while the values fit in an
 # int (below 2^63).
@@ -14,7 +15,7 @@ func hamming(n as int) as list of int {
         def x2 as int init $h[$i2] * 2;
         def x3 as int init $h[$i3] * 3;
         def x5 as int init $h[$i5] * 5;
-        def next as int init math.min(math.min($x2, $x3), $x5);
+        def next as int init stats.min([$x2, $x3, $x5]);
         $h[] = $next;
         if ($next == $x2) {
             $i2 = $i2 + 1;

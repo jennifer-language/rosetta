@@ -1,10 +1,8 @@
 use io;
+use lists;
 
 func sieve(limit as int) {
-    def composite as list of bool;
-    for (def i in 0..$limit + 1) {
-        $composite[] = false;
-    }
+    def composite as list of bool init lists.replicate([false], $limit + 1);
     def primes as list of int;
     for (def n in 2..$limit + 1) {
         if ($composite[$n]) {

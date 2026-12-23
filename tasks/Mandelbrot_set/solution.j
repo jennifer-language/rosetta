@@ -1,13 +1,12 @@
-use convert;
 use io;
 
 def const SHADES as string init " .:-=+*#%@";
 
 for (def row in 0..24) {
     def line as string;
-    def y as float init 1.2 - convert.toFloat($row) * 0.1;
+    def y as float init 1.2 - $row * 0.1;
     for (def col in 0..78) {
-        def x as float init -2.1 + convert.toFloat($col) * 0.04;
+        def x as float init -2.1 + $col * 0.04;
         def zr as float init 0.0;
         def zi as float init 0.0;
         def n as int init 0;

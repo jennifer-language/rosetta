@@ -1,9 +1,7 @@
 use io;
+use lists;
 
-def open as list of bool;
-for (def i in 0..101) {
-    $open[] = false;
-}
+def open as list of bool init lists.replicate([false], 101);
 for (def pass in 1..101) {
     for (def door as int init $pass; $door <= 100; $door = $door + $pass) {
         $open[$door] = not $open[$door];

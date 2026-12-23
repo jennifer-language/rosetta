@@ -4,8 +4,8 @@ use strings;
 
 func balanced(s as string) {
     def depth as int;
-    for (def i in 0..len($s)) {
-        if ($s[$i..$i + 1] == "[") {
+    for (def c in strings.chars($s)) {
+        if ($c == "[") {
             $depth = $depth + 1;
         } else {
             $depth = $depth - 1;

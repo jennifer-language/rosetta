@@ -1,12 +1,10 @@
 use io;
+use lists;
 
 def const LIMIT as int init 20000;
 
 # Proper divisor sums for every n below LIMIT, by a sieve.
-def sums as list of int;
-for (def i in 0..LIMIT) {
-    $sums[] = 0;
-}
+def sums as list of int init lists.replicate([0], LIMIT);
 for (def d in 1..LIMIT // 2 + 1) {
     def m as int init $d * 2;
     while ($m < LIMIT) {

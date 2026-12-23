@@ -1,17 +1,11 @@
 use io;
+use lists;
 use strings;
 
 # Walk the anti-diagonals d = row + col: an even d runs up (row falls), an
 # odd d runs down (row rises), numbering the cells 0, 1, 2, ...
 func zigzag(n as int) {
-    def m as list of list of int init [];
-    for (def r in 0..$n) {
-        def row as list of int init [];
-        for (def c in 0..$n) {
-            $row[] = 0;
-        }
-        $m[] = $row;
-    }
+    def m as list of list of int init lists.replicate([lists.replicate([0], $n)], $n);
     def k as int init 0;
     for (def d in 0..2 * $n - 1) {
         for (def i in 0..$d + 1) {

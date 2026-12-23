@@ -1,5 +1,6 @@
 use io;
 use maps;
+use strings;
 
 def const DIGITS as map of string to int init {
     "I": 1,
@@ -23,10 +24,11 @@ func decode(roman as string) {
         throw Error{kind: "value", message: "empty numeral"};
     }
     def total as int;
-    def n as int init len($roman);
+    def letters as list of string init strings.chars($roman);
+    def n as int init len($letters);
     for (def i in 0..$n) {
-        def v as int init digit($roman[$i..$i + 1]);
-        if ($i + 1 < $n and $v < digit($roman[$i + 1..$i + 2])) {
+        def v as int init digit($letters[$i]);
+        if ($i + 1 < $n and $v < digit($letters[$i + 1])) {
             $total = $total - $v;
         } else {
             $total = $total + $v;
